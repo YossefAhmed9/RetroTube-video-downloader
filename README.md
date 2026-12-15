@@ -118,4 +118,4 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is completely **free** for anyone to use, modify, and share under the [MIT License](LICENSE). All I ask is that you give credit and mention **Yossef Ahmed ([@YossefAhmed9](https://github.com/YossefAhmed9))** when using or redistributing it.
