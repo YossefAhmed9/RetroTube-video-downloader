@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetroTube Deck — RT-8000 PRO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="chassis">
+    <!-- Custom Hardware Title Bar -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <div class="brand-emblem" aria-hidden="true">
+          <span class="brand-led" id="engineLed"></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">RETROTUBE DECK <span class="pro-tag">PRO</span></span>
+          <span class="brand-model">RT-8000 // MASTER MEDIA RECORDER</span>
+        </div>
+        <button class="engine-pill" id="engineStatusBtn" title="Click to update/repair yt-dlp engine">
+          <span class="dot"></span>
+          <span id="engineStatusText">CHECKING ENGINE...</span>
+        </button>
+      </div>
+
+      <div class="titlebar-right">
+        <button class="tb-pill-btn" id="clipWatchBtn" title="Auto-detect YouTube links copied to your clipboard">
+          <span class="mini-led"></span>
+          <span>CLIP WATCH</span>
+        </button>
+
+        <button class="tb-icon-btn" id="sfxBtn" title="Toggle retro hardware sound effects">
+          <svg id="sfxIconOn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="sfxIconOff" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <button class="tb-pill-btn" id="proSettingsBtn" title="Pro Deck Settings (Cookies, Speed Limit, Naming, Tray)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>PRO DECK</span>
+        </button>
+
+        <div class="theme-rocker" role="group" aria-label="Theme switcher">
+          <button class="rocker-btn active" id="themeDarkBtn" data-theme-pick="midnight">DARK</button>
+          <button class="rocker-btn" id="themeCreamBtn" data-theme-pick="cream">CREAM</button>
+        </div>
+
+        <button class="tb-icon-btn" id="openOutFolderTopBtn" title="Open Downloads Folder">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+          </svg>
+        </button>
+
+        <div class="window-controls">
+          <button class="win-btn" id="winTrayBtn" title="Hide to System Tray" aria-label="Hide to Tray">
+            <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 2v5M3.5 5L6 7.5 8.5 5M2 9.5h8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+          <button class="win-btn" id="winMinBtn" title="Minimize" aria-label="Minimize">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="6" width="10" height="1.5" fill="currentColor"/></svg>
+          </button>
+          <button class="win-btn" id="winMaxBtn" title="Maximize" aria-label="Maximize">
+            <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button class="win-btn win-close" id="winCloseBtn" title="Close" aria-label="Close">
+            <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Link Input Tape Slot -->
+    <section class="input-bay">
+      <div class="input-bay-inner">
+        <div class="slot-label">
+          <span class="slot-tag">INPUT // LINE-IN</span>
+          <span class="slot-hint" id="activeConfigHints">VIDEOS • SHORTS • PLAYLISTS • CHANNELS • MUSIC</span>
+        </div>
+        <div class="url-bar">
+          <div class="url-field-wrap">
+            <span class="url-prefix">URL&gt;</span>
+            <input
+              type="text"
+              id="urlInput"
+              class="url-input"
+              placeholder="Paste any YouTube video, playlist, channel, Shorts, or Music URL..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="url-clear-btn hidden" id="clearUrlBtn" title="Clear URL">×</button>
+          </div>
+          <button class="hw-btn secondary" id="pasteBtn" title="Paste link from clipboard and inspect">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="2" width="6" height="4" rx="1"/>
+              <path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/>
+            </svg>
+            PASTE
+          </button>
+          <button class="hw-btn primary" id="inspectBtn">
+            <span class="btn-led"></span>
+            INSPECT LINK
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dual-Deck Workspace -->
+    <main class="workspace">
+      <!-- Left Primary Inspector Deck -->
+      <section class="deck-panel inspector-deck">
+        <!-- Standby View -->
+        <div class="standby-view" id="standbyView">
+          <div class="cassette-module">
+            <div class="cassette-top-bar">
+              <span>RT-8000 PRO HI-FI DECK</span>
+              <span>8K HDR • PLAYLISTS • CLIPPER</span>
+            </div>
+            <div class="cassette-window">
+              <div class="reel left-reel">
+                <svg viewBox="0 0 80 80" width="76" height="76">
+                  <circle cx="40" cy="40" r="34" class="reel-outer"/>
+                  <circle cx="40" cy="40" r="22" class="reel-mid"/>
+                  <circle cx="40" cy="40" r="10" class="reel-hub"/>
+                  <g class="reel-spokes">
+                    <rect x="37" y="12" width="6" height="14" rx="2"/>
+                    <rect x="37" y="54" width="6" height="14" rx="2"/>
+                    <rect x="12" y="37" width="14" height="6" rx="2"/>
+                    <rect x="54" y="37" width="14" height="6" rx="2"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="tape-bridge">
+                <div class="lcd-mini">STANDBY</div>
+                <div class="tape-strip"></div>
+                <div class="lcd-sub">AWAITING LINK</div>
+              </div>
+              <div class="reel right-reel">
+                <svg viewBox="0 0 80 80" width="76" height="76">
+                  <circle cx="40" cy="40" r="34" class="reel-outer"/>
+                  <circle cx="40" cy="40" r="22" class="reel-mid"/>
+                  <circle cx="40" cy="40" r="10" class="reel-hub"/>
+                  <g class="reel-spokes">
+                    <rect x="37" y="12" width="6" height="14" rx="2"/>
+                    <rect x="37" y="54" width="6" height="14" rx="2"/>
+                    <rect x="12" y="37" width="14" height="6" rx="2"/>
+                    <rect x="54" y="37" width="14" height="6" rx="2"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="cassette-specs">
+              <div class="spec-chip">144p → 8K HDR</div>
+              <div class="spec-chip">PLAYLIST BATCH</div>
+              <div class="spec-chip">CLIP TRIMMER</div>
+              <div class="spec-chip">SPONSORBLOCK</div>
+              <div class="spec-chip">MULTI-SUBS &amp; DUBS</div>
+            </div>
+          </div>
+
+          <div class="standby-copy">
+            <h2>Drop any YouTube video, playlist, or channel link</h2>
+            <p>
+              Inspect every resolution &amp; codec, trim exact time ranges, split chapters, cut sponsors with SponsorBlock, grab multi-language audio &amp; subtitles, or batch-download entire playlists.
+            </p>
+            <div class="shortcut-row">
+              <span class="kbd">Ctrl + V</span> paste &amp; inspect
+              <span class="sep">•</span>
+              <span class="kbd">CLIP WATCH</span> auto-catch copied links
+            </div>
+          </div>
+        </div>
+
+        <!-- Scanning / Loading View -->
+        <div class="scanning-view hidden" id="scanningView">
+          <div class="scan-lcd">
+            <div class="scan-header">
+              <span class="pulse-dot"></span>
+              <span id="scanHeaderText">READING STREAM MANIFEST</span>
+            </div>
+            <div class="scan-url" id="scanningUrlLabel">...</div>
+            <div class="led-chaser" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="scan-sub">Querying resolutions, codecs, HDR flags, chapters, audio tracks &amp; subtitles...</div>
+          </div>
+        </div>
+
+        <!-- Error View -->
+        <div class="error-view hidden" id="errorView">
+          <div class="error-box">
+            <div class="error-tag">SIGNAL ERROR // INSPECT FAILED</div>
+            <p class="error-message" id="errorMessage">Could not inspect this link.</p>
+            <button class="hw-btn secondary" id="errorRetryBtn">TRY AGAIN</button>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             LOADED SINGLE VIDEO INSPECTOR VIEW
+             ================================================================ -->
+        <div class="inspector-loaded hidden" id="inspectorLoaded">
+          <div class="video-hero">
+            <div class="crt-thumb">
+              <img id="videoThumb" src="" alt="Video thumbnail" />
+              <div class="crt-scanlines" aria-hidden="true"></div>
+              <span class="thumb-badge top-left" id="videoPeakBadge">1080p</span>
+              <span class="thumb-badge bottom-right" id="videoDurationBadge">0:00</span>
+            </div>
+            <div class="video-meta">
+              <div class="title-row">
+                <h1 class="video-title" id="videoTitle">Video Title</h1>
+                <button class="playlist-jump-btn hidden" id="loadFullPlaylistBtn" title="Inspect every video in this playlist">
+                  LOAD PLAYLIST
+                </button>
+              </div>
+              <div class="video-channel" id="videoChannel">Channel Name</div>
+              <div class="meta-readout">
+                <div class="readout-cell">
+                  <span class="rc-label">VIEWS</span>
+                  <span class="rc-val" id="videoViews">--</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="rc-label">UPLOADED</span>
+                  <span class="rc-val" id="videoDate">--</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="rc-label">STREAMS</span>
+                  <span class="rc-val" id="videoStreamCount">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode Tabs -->
+          <div class="mode-bar">
+            <div class="mode-tabs" role="tablist">
+              <button class="mode-tab active" data-mode="video" role="tab">
+                VIDEO + AUDIO <span class="tab-count" id="videoTabCount">0</span>
+              </button>
+              <button class="mode-tab" data-mode="audio" role="tab">
+                AUDIO DECK <span class="tab-count" id="audioTabCount">0</span>
+              </button>
+              <button class="mode-tab" data-mode="raw" role="tab">
+                ALL STREAMS <span class="tab-count" id="rawTabCount">0</span>
+              </button>
+            </div>
+
+            <div class="container-picker" id="containerPicker">
+              <span class="picker-label">CONTAINER</span>
+              <div class="mini-rocker">
+                <button class="mini-rocker-btn active" data-container="mp4">MP4</button>
+                <button class="mini-rocker-btn" data-container="mkv">MKV</button>
+                <button class="mini-rocker-btn" data-container="webm">WEBM</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrollable Quality Matrix -->
+          <div class="quality-scroll" id="qualityContainer">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <!-- Pro Tools Collapsible Rack (Clipper, Chapters, Audio Track, Subtitles, SponsorBlock) -->
+          <div class="pro-rack" id="proRack">
+            <button class="pro-rack-toggle" id="proRackToggleBtn" type="button">
+              <div class="prt-left">
+                <span class="prt-caret" id="proRackCaret">▸</span>
+                <span class="prt-title">PRO DECK TOOLS</span>
+                <span class="prt-badges" id="proRackBadges">CLIPPER • CHAPTERS • SUBS • DUBS • SPONSORBLOCK</span>
+              </div>
+              <span class="prt-action" id="proRackActionText">EXPAND</span>
+            </button>
+
+            <div class="pro-rack-body hidden" id="proRackBody">
+              <!-- Row 1: Clip Trimmer + SponsorBlock + Split Chapters -->
+              <div class="pro-row">
+                <div class="pro-group">
+                  <span class="pro-lbl">CLIP RANGE</span>
+                  <input type="text" id="clipStartInput" class="lcd-input" placeholder="00:00" title="Start time (MM:SS or HH:MM:SS)" />
+                  <span class="pro-arrow">→</span>
+                  <input type="text" id="clipEndInput" class="lcd-input" placeholder="END" title="End time (MM:SS or HH:MM:SS)" />
+                  <button class="mini-hw-btn" id="clearClipBtn" type="button" title="Reset clip range">CLR</button>
+                </div>
+
+                <label class="hw-toggle" title="Automatically remove sponsor, intro, outro, and self-promo segments via SponsorBlock">
+                  <input type="checkbox" id="optSponsorBlock" />
+                  <span class="toggle-led"></span>
+                  <span>SPONSORBLOCK</span>
+                </label>
+
+                <label class="hw-toggle hidden" id="splitChaptersWrap" title="Split download into individual files per YouTube chapter">
+                  <input type="checkbox" id="optSplitChapters" />
+                  <span class="toggle-led"></span>
+                  <span id="splitChaptersLabel">SPLIT CHAPTERS</span>
+                </label>
+              </div>
+
+              <!-- Row 2: Audio Track + Subtitles -->
+              <div class="pro-row">
+                <div class="pro-group flex-1">
+                  <span class="pro-lbl">AUDIO TRACK</span>
+                  <select id="audioTrackSelect" class="lcd-select">
+                    <option value="default">Default Audio Track</option>
+                  </select>
+                </div>
+
+                <div class="pro-group flex-1">
+                  <span class="pro-lbl">SUBTITLES</span>
+                  <select id="subtitleLangSelect" class="lcd-select">
+                    <option value="none">Off</option>
+                  </select>
+                  <div class="mini-rocker" id="subtitleModeRocker">
+                    <button class="mini-rocker-btn active" data-sub-mode="embed" type="button">EMBED</button>
+                    <button class="mini-rocker-btn" data-sub-mode="srt" type="button">.SRT</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 3: Interactive Chapters Quick-Pick (shown only when video has chapters) -->
+              <div class="chapters-strip hidden" id="chaptersStrip">
+                <span class="pro-lbl">CLICK CHAPTER TO CLIP:</span>
+                <div class="chapter-pills" id="chapterPills"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Hardware Action Console -->
+          <div class="action-console">
+            <div class="console-options">
+              <div class="folder-strip">
+                <span class="folder-tag">SAVE TO</span>
+                <span class="folder-path" id="outputDirDisplay" title="">Downloads\RetroTube</span>
+                <button class="mini-hw-btn" id="chooseFolderBtn">BROWSE</button>
+              </div>
+              <div class="flag-toggles">
+                <label class="hw-toggle" title="Embed title, channel, and upload metadata into the file">
+                  <input type="checkbox" id="optMetadata" checked />
+                  <span class="toggle-led"></span>
+                  <span>METADATA</span>
+                </label>
+                <label class="hw-toggle" title="Embed video thumbnail as cover art (MP4/MKV/MP3/M4A)">
+                  <input type="checkbox" id="optThumbnail" />
+                  <span class="toggle-led"></span>
+                  <span>COVER ART</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="console-trigger">
+              <div class="selected-summary">
+                <span class="sum-label">SELECTED FORMAT</span>
+                <span class="sum-value" id="selectedFormatSummary">AUTO BEST • MP4</span>
+              </div>
+              <button class="rec-btn" id="downloadBtn">
+                <span class="rec-dot"></span>
+                <span>DOWNLOAD</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             PLAYLIST & CHANNEL BATCH INSPECTOR VIEW
+             ================================================================ -->
+        <div class="playlist-loaded hidden" id="playlistLoaded">
+          <div class="playlist-hero">
+            <div class="pl-hero-info">
+              <div class="pl-tag">PLAYLIST / CHANNEL BATCH DECK</div>
+              <h1 class="video-title" id="playlistTitle">Playlist Title</h1>
+              <div class="video-channel" id="playlistMeta">Channel • 0 videos</div>
+            </div>
+            <div class="pl-hero-controls">
+              <input type="text" id="playlistSearchInput" class="lcd-search" placeholder="Filter videos..." />
+              <button class="mini-hw-btn" id="plSelectAllBtn">ALL</button>
+              <button class="mini-hw-btn" id="plSelectNoneBtn">NONE</button>
+            </div>
+          </div>
+
+          <!-- Batch Quality Selector Strip -->
+          <div class="batch-bar">
+            <div class="batch-presets" id="batchPresetGroup">
+              <button class="mini-rocker-btn active" data-batch-preset="max">MAX 4K/8K</button>
+              <button class="mini-rocker-btn" data-batch-preset="1080">1080p</button>
+              <button class="mini-rocker-btn" data-batch-preset="720">720p</button>
+              <button class="mini-rocker-btn" data-batch-preset="480">480p</button>
+              <button class="mini-rocker-btn" data-batch-preset="mp3-320">MP3 320K</button>
+              <button class="mini-rocker-btn" data-batch-preset="m4a">M4A</button>
+              <button class="mini-rocker-btn" data-batch-preset="flac">FLAC</button>
+            </div>
+
+            <div class="batch-right">
+              <div class="mini-rocker" id="batchContainerRocker">
+                <button class="mini-rocker-btn active" data-batch-container="mp4">MP4</button>
+                <button class="mini-rocker-btn" data-batch-container="mkv">MKV</button>
+                <button class="mini-rocker-btn" data-batch-container="webm">WEBM</button>
+              </div>
+              <label class="hw-toggle" title="Save playlist items into their own subfolder">
+                <input type="checkbox" id="plSubfolderToggle" checked />
+                <span class="toggle-led"></span>
+                <span>SUBFOLDER</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Scrollable Playlist Video Checklist -->
+          <div class="playlist-scroll" id="playlistList"></div>
+
+          <!-- Sticky Batch Action Footer -->
+          <div class="action-console">
+            <div class="console-trigger">
+              <div class="selected-summary">
+                <span class="sum-label">BATCH SELECTION</span>
+                <span class="sum-value" id="playlistSummary">0 videos selected • MAX 4K/8K MP4</span>
+              </div>
+              <button class="rec-btn" id="queuePlaylistBtn">
+                <span class="rec-dot"></span>
+                <span id="queuePlaylistBtnLabel">QUEUE SELECTED</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Transfer Queue Deck -->
+      <aside class="deck-panel queue-deck">
+        <div class="queue-header">
+          <div class="qh-left">
+            <span class="qh-title">TRANSFER QUEUE</span>
+            <span class="qh-badge" id="queueCountBadge">0</span>
+          </div>
+          <div class="qh-right">
+            <button class="mini-hw-btn" id="concurrencyBtn" title="Max simultaneous downloads">2x PARALLEL</button>
+            <button class="mini-hw-btn" id="clearDoneBtn" title="Clear finished and cancelled items">CLEAR DONE</button>
+          </div>
+        </div>
+
+        <!-- Live Phosphor Speed Oscilloscope -->
+        <div class="scope-bay">
+          <div class="scope-meta">
+            <span class="scope-label">THROUGHPUT // LIVE</span>
+            <span class="scope-readout" id="scopeSpeedReadout">0.0 MB/s</span>
+            <span class="scope-peak" id="scopePeakReadout">PEAK 0.0</span>
+          </div>
+          <canvas id="speedScope" width="360" height="52"></canvas>
+        </div>
+
+        <!-- Queue Filter & Search Bar -->
+        <div class="queue-filter-bar">
+          <div class="mini-rocker">
+            <button class="mini-rocker-btn active" data-q-filter="all">ALL</button>
+            <button class="mini-rocker-btn" data-q-filter="active">ACTIVE</button>
+            <button class="mini-rocker-btn" data-q-filter="completed">SAVED</button>
+          </div>
+          <input type="text" id="queueSearchInput" class="lcd-search flex-1" placeholder="Search history..." />
+        </div>
+
+        <div class="queue-list" id="queueList">
+          <div class="queue-empty" id="queueEmpty">
+            <div class="empty-vu" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="empty-title">TAPE DECK IDLE</div>
+            <div class="empty-sub">Active &amp; completed downloads appear here with live speed, ETA, and FFmpeg mux telemetry.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Status Rail -->
+    <footer class="status-rail">
+      <div class="rail-left">
+        <span class="rail-item" id="railStatus">READY // STANDBY</span>
+      </div>
+      <div class="rail-right">
+        <span class="rail-item" id="railCookies">COOKIES: OFF</span>
+        <span class="rail-sep">|</span>
+        <span class="rail-item" id="railRate">SPEED: UNLIMITED</span>
+        <span class="rail-sep">|</span>
+        <span class="rail-item" id="railActive">ACTIVE: 0</span>
+        <span class="rail-sep">|</span>
+        <span class="rail-item" id="railCompleted">SAVED: 0</span>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Pro Settings Drawer -->
+    <div class="drawer-backdrop hidden" id="settingsBackdrop"></div>
+    <aside class="settings-drawer hidden" id="settingsDrawer" aria-label="Pro Deck Settings">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-tag">RT-8000 // CALIBRATION</div>
+          <h2>PRO DECK SETTINGS</h2>
+        </div>
+        <button class="win-btn" id="closeSettingsBtn" aria-label="Close Settings">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="setting-card">
+          <label class="setting-title" for="setCookiesBrowser">BROWSER COOKIES (PREMIUM / AGE-RESTRICTED)</label>
+          <p class="setting-desc">Import session cookies from your browser to unlock 1080p Enhanced Bitrate, age-restricted, and members-only videos.</p>
+          <select id="setCookiesBrowser" class="lcd-select full">
+            <option value="none">Off (Default — Public Videos)</option>
+            <option value="firefox">Firefox (Recommended on Windows)</option>
+            <option value="edge">Microsoft Edge</option>
+            <option value="chrome">Google Chrome</option>
+            <option value="brave">Brave Browser</option>
+            <option value="opera">Opera</option>
+          </select>
+        </div>
+
+        <div class="setting-card">
+          <label class="setting-title" for="setRateLimit">BANDWIDTH SPEED LIMITER</label>
+          <p class="setting-desc">Cap download speed so gaming, calls, or streaming stay smooth.</p>
+          <select id="setRateLimit" class="lcd-select full">
+            <option value="">Unlimited (Full Line Speed)</option>
+            <option value="2M">2 MB/s (Light)</option>
+            <option value="5M">5 MB/s (Balanced)</option>
+            <option value="10M">10 MB/s (Fast)</option>
+            <option value="25M">25 MB/s (High)</option>
+          </select>
+        </div>
+
+        <div class="setting-card">
+          <label class="setting-title" for="setFilenameTemplate">SMART FILENAME TEMPLATE</label>
+          <p class="setting-desc">Choose how saved media files are named on disk.</p>
+          <select id="setFilenameTemplate" class="lcd-select full">
+            <option value="title_id">Title [VideoID].ext (Default)</option>
+            <option value="title_only">Title Only.ext</option>
+            <option value="channel_title">Channel - Title.ext</option>
+            <option value="title_res">Title [1080p].ext</option>
+          </select>
+        </div>
+
+        <div class="setting-card">
+          <label class="setting-title" for="setMaxConcurrent">SIMULTANEOUS DOWNLOADS</label>
+          <select id="setMaxConcurrent" class="lcd-select full">
+            <option value="1">1x (Sequential)</option>
+            <option value="2">2x (Balanced)</option>
+            <option value="3">3x (Fast)</option>
+            <option value="4">4x (Turbo)</option>
+          </select>
+        </div>
+
+        <div class="setting-card toggles-card">
+          <div class="setting-title">WORKFLOW &amp; HARDWARE BEHAVIOR</div>
+
+          <label class="drawer-toggle-row">
+            <div>
+              <strong>Watch Clipboard for YouTube Links</strong>
+              <span>Auto-loads any YouTube URL you copy in your browser</span>
+            </div>
+            <input type="checkbox" id="setWatchClipboard" />
+          </label>
+
+          <label class="drawer-toggle-row">
+            <div>
+              <strong>Minimize to Windows Tray on Close</strong>
+              <span>Keep downloads running in the background from the tray icon</span>
+            </div>
+            <input type="checkbox" id="setMinimizeToTray" />
+          </label>
+
+          <label class="drawer-toggle-row">
+            <div>
+              <strong>Retro Hardware Sound FX</strong>
+              <span>Subtle tactile relay clicks &amp; completion chimes</span>
+            </div>
+            <input type="checkbox" id="setSoundEnabled" checked />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "name": "retrotube-downloader",
+  "productName": "RetroTube Deck",
+  "version": "2.0.0",
+  "description": "Retro-modern Windows YouTube video & audio downloader supporting all available qualities up to 8K HDR.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "postinstall": "node scripts/fetch-ytdlp.js",
+    "fetch-engine": "node scripts/fetch-ytdlp.js --force",
+    "start": "electron .",
+    "build:win": "electron-builder --win portable nsis",
+    "build:portable": "electron-builder --win portable"
+  },
+  "keywords": [
+    "youtube",
+    "downloader",
+    "windows",
+    "electron",
+    "retro",
+    "yt-dlp"
+  ],
+  "author": "Yossef Ahmed",
+  "license": "MIT",
+  "homepage": "https://github.com/YossefAhmed9/RetroTube-video-downloader#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YossefAhmed9/RetroTube-video-downloader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YossefAhmed9/RetroTube-video-downloader/issues"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.retrotube.deck",
+    "productName": "RetroTube Deck",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/yt-dlp.exe",
+        "to": "bin/yt-dlp.exe"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "RetroTube-Deck-${version}-Portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "RetroTube-Deck-Setup-${version}.exe"
+    }
+  }
+}

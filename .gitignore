@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output & packaged binaries
+dist/
+out/
+release/
+build/
+
+# Fetched runtime binaries (auto-downloaded via `npm install` / `npm run fetch-engine`)
+bin/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
